@@ -268,17 +268,17 @@ const A=[
 ].map(a=>({c:a[0],reg:a[1],geo:a[2],seg:a[3],sig:a[4],when:a[5],what:a[6],p:a[7],url:a[8],s:a[7].reduce((x,y)=>x+y,0)})).sort((x,y)=>y.s-x.s);
 const R={"Bitso":"Meet at Bitso's own Stablecoin Conference (Mexico City, June); open with their B2B stablecoin data","Jeeves":"Signal outbound this month, while the round is fresh; meet at Fintech Americas Miami","Trace Finance":"Signal outbound in Portuguese; Fintech Americas Miami","El Dorado":"Signal outbound; check investor network for a warm path","Takenos":"Founder-to-founder note within two weeks of the raise","Belo":"Signal outbound in Spanish; Fintech Americas Miami","Caribbean regional banks":"Through the Caribbean Association of Banks: one talk reaches many banks with the same problem","dtcpay":"Invite to a small dinner during TOKEN2049 or the Singapore FinTech Festival","PhotonPay":"Book a meeting three weeks before Money20/20 Asia, Bangkok","Tazapay":"Money20/20 Asia; Circle Ventures led its round and Circle's founders back Augustus, so ask for an intro","UNO Digital Bank":"Nurture with content; low cross-border need today","Rain":"Seamless Middle East in Dubai, or a dinner during TOKEN2049 Dubai","Yellow Card":"Propose a partnership, not only a sale: Yellow Card is itself a network of 20 countries","Daya":"Founder-to-founder note; Africa Fintech Forum, Nairobi","Nigerian banks":"Through core banking vendors and bankers' associations; long cycle, qualify with MEDDICC","Ziina":"Seamless Middle East, Dubai","RemotePass":"Payroll use case, the path BVNK took with Deel; signal outbound","Grey":"Africa Fintech Forum; lead with the cost of USD accounts","Alaan":"Seamless Middle East; time it with the final licence","Afriex":"Signal outbound; lead with US dollar settlement for its corridors","XSquare":"Money20/20 Middle East, Riyadh, as it enters Saudi Arabia"};
 const msg=a=>{const g=S[a.seg];const bank=a.seg==='bank';
-const open=bank?`Many banks in your region have lost dollar correspondents in the last few years, and the ones left are slow, closed on weekends and expensive.`:`Congrats on the news (${a.sig}, ${a.when}). Teams at your stage usually hit the same wall as volume grows: dollar settlement through correspondent chains that take days and cost several percent per corridor.`;
+const open=bank?`Banks in your region keep losing dollar correspondents, and with one left, one de-risking decision stops your clients' payments.`:`Saw ${a.sig.replace(/^./,c=>c.toLowerCase())} (${a.when}). As volume grows, dollar settlement through correspondent chains is usually what slows down first.`;
 const who=bank?'[bank name]':a.c;
-return `Subject: ${who} × direct dollar clearing
+return `Subject: dollar ${bank?'clearing':'settlement'} at ${who}
 
 Hi [first name],
 
 ${open}
 
-Augustus is building a US national bank for exactly this: ${g.p}. Accounts and payments run via API on SWIFT, ACH, SEPA and stablecoins. We already clear euros for institutions like Kraken and are moving to direct dollar clearing.
+Augustus is building a US national bank that clears dollars directly, 24/7, via API.
 
-Would a one-page flow of how ${who} would move dollars with us be useful?
+Worth a one-page flow of how it would work for ${who}?
 
 [signature]
 Reply "no" and I won't follow up.
@@ -289,7 +289,7 @@ Hi [first name], ${bank?'I work on direct dollar clearing for banks that lost th
 
 ---
 Follow-up, day 4: offer a one-page summary on KYC/KYB, where funds sit and settlement.
-Follow-up, day 9: the Kraken case, then a short close on day 16.
+Follow-up, day 10: one short last note, then stop.
 Fair: invite to meet at the next regional fair${bank?' or banking association event':''}.
 WhatsApp: only after a first reply.`};
 const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -422,12 +422,11 @@ fetch('leads.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!
 // ---------- message library ----------
 const MSEG=[["crx","Crypto"],["b2b","Cross-border"],["lic","Neobanks"],["bank","Banks"]];let mseg="crx";
 const ANG={crx:"Their users trade on Saturday; their bank should settle on Saturday too. Lead with 24/7 dollar and euro rails, and Kraken as proof.",b2b:"Dollar settlement is their main cost. Lead with one bank between them and the Fed instead of three, and capital no longer trapped in prefunding.",lic:"Their customers want a real dollar account under their own name. Lead with named virtual accounts and FBO structure via API.",bank:"They lost, or fear losing, their correspondent. Lead with a second, stable dollar correspondent, and meet them through their banking association."};
-const D1={crx:"Congrats on [signal]. When your users move dollars on a weekend, the bank behind you is usually closed. Augustus is building a US national bank that settles dollars directly, alongside SEPA and stablecoin rails, and Kraken already uses us for instant euro payments.",b2b:"Congrats on [signal]. As [corridor] grows, dollar settlement through correspondent chains usually becomes the slow, expensive step. Augustus is building a US national bank that clears dollars directly for payment companies outside the US, with accounts and payments via API.",lic:"Congrats on [signal]. Most neobanks that want to offer dollar accounts end up behind two or three banks. Augustus is building a US national bank that gives each of your customers a named dollar account via API.",bank:"Many banks in [country] have lost or reduced their dollar correspondents in recent years. Augustus is building a US national bank designed to give institutions like [Company] direct dollar clearing, open around the clock."};
+const D1={crx:"Saw [signal]. Your users trade on Saturday; most US banks behind exchanges settle on Monday. Augustus is building a US national bank that settles dollars 24/7, and already runs instant euro payments for Kraken.",b2b:"Saw [signal]. As [corridor] grows, dollar settlement through two or three correspondent banks is usually what slows down first. Augustus is building a US national bank that clears dollars directly, via API.",lic:"Saw [signal]. Offering dollar accounts usually means sitting behind two or three banks. Augustus is building a US national bank that gives each of your customers a dollar account in their own name, via API.",bank:"[Company] likely clears dollars through one correspondent. When that bank de-risks a region, payments stop. Augustus is building a US national bank that gives institutions a second, direct dollar route, open 24/7."};
 const SEQ=k=>[
-["Email · day 1",`Subject: dollar ${k==='bank'?'clearing':'settlement'} at [Company]\n\nHi [first name],\n\n${D1[k]}\n\nWould a one-page flow of how [Company]'s payments would move with us be useful?\n\n[signature]\nReply "no" and I won't write again.`],
-["Email · day 4","Hi [first name],\n\nOne thing teams usually want before any call: who handles KYC and KYB, where client funds sit, and how settlement works.\n\nI can send a one-page summary your compliance team can read first. Want it?"],
-["Email · day 9","Hi [first name],\n\nKraken uses Augustus for instant euro payments for its European customers, and we're bringing the same setup to dollars.\n\nIf [corridor] is on your 2027 roadmap, happy to share how it works for a company your size."],
-["Email · day 16","Hi [first name],\n\nI'll stop here. If dollar settlement becomes a priority, reply to this email and I'll pick it up."]];
+["Email · day 1",`Subject: dollar ${k==='bank'?'clearing':'settlement'} at [Company]\n\nHi [first name],\n\n${D1[k]}\n\nWorth a one-page flow of how it would work for [Company]?\n\n[signature]`],
+["Email · day 4","Hi [first name],\n\nUsually the first question is compliance: who does KYC and KYB, where funds sit, how settlement works.\n\nI have a one-page answer your compliance team can read first. Want it?"],
+["Email · day 10","Hi [first name],\n\nLast note from me. If dollar settlement for [corridor] makes the 2027 plan, reply here and I'll send the flow."]];
 const LI=[["LinkedIn · day 1","Hi [first name], saw [signal], congrats. I work on dollar access for companies like [Company] and follow [corridor] closely. Glad to connect."],["LinkedIn · day 3","Thanks for connecting. A pattern we hear in your space: dollar payouts stall over weekends and cut-off times. Is that something [Company] runs into?"],["LinkedIn · day 7","If useful, I can share a one-page flow of how your payments would settle through a US bank that runs 24/7. No call needed."]];
 const EV=[["Before a fair","Hi [first name], we'll be at [fair] on [dates]. If dollar settlement is on your list, 20 minutes there could be useful. Any slot that works?"],["Dinner invite","Hi [first name], during [fair] we're hosting a dinner for 12 people working on dollar access in [region]. Would you like a seat?"]];
 const mcard=(t,b)=>`<div class="mcard"><div class="mh"><span class="k">${esc(t)}</span><button class="btn mcp" type="button">Copy</button></div><pre>${esc(b)}</pre></div>`;
