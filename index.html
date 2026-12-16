@@ -167,12 +167,33 @@ main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
 .globe{top:-110px!important}
 @media(max-width:720px){.item{grid-template-columns:24px minmax(0,1fr) 44px}.why{grid-column:2/4;grid-row:2}}
 footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);font-size:13px}
+/* events */
+.cal{min-width:760px;margin-top:var(--s5)}
+.months,.frow{display:grid;grid-template-columns:250px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.months span{font:500 11px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding-bottom:8px}
+.frow{padding:8px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;color:inherit}
+.frow:hover .n b,.frow[aria-expanded=true] .n b{color:var(--blue)}
+.frow .n b{font-size:14px;font-weight:600}
+.frow .n small{display:block;white-space:nowrap;font:500 11px "Geist Mono",monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.dot{height:26px;border-radius:3px;background:var(--blue);color:#fff;font:500 11px "Geist Mono",monospace;text-transform:uppercase;display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden}
+.dot.tbc{background:var(--bg);color:var(--blue);border:1px dashed var(--blue)}
+.dot.lo{opacity:.45}
+.scroll{overflow-x:auto}
+.ev{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:var(--s4);padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line)}
+.ev h4{margin:0 0 6px;font:500 11px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.ev p{margin:0;color:var(--ink2);font-size:14px}
+.ev .pri{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--blue)}
+.crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.crit div{border-top:1px solid var(--ink);padding-top:var(--s3)}.crit b{display:block;font-size:14px}.crit span{color:var(--mute);font-size:13px}
+.play{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.play div{border-top:1px solid var(--line);padding-top:var(--s3)}.play small{font:500 11px "Geist Mono",monospace;text-transform:uppercase;color:var(--blue)}.play p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+@media(max-width:720px){.ev,.crit,.play{grid-template-columns:1fr 1fr}.ev>div:first-child{grid-column:1/3}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <div class="brand">Dollar access radar <span>· prototype</span></div>
-<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="msg">Messages</button><button data-v="how">How it works</button></nav>
+<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="msg">Messages</button><button data-v="ev">Events</button><button data-v="how">How it works</button></nav>
 </div></header>
 
 <main class="wrap">
@@ -201,6 +222,15 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 <div id="mbody"></div>
 </section>
 
+<section id="v-ev" hidden>
+<span class="lbl">Events 2027</span><h1 class="title" style="margin-top:12px">Which fairs are worth the flight</h1>
+<p class="lede">Ferdinand wants the team where customers are. Each fair is screened on four things; open a row to see who from the radar could be there.</p>
+<div class="crit"><div><b>ICP density</b><span>Which of our four customer types attend</span></div><div><b>Region priority</b><span>LatAm, Africa, Middle East, SEA</span></div><div><b>Radar accounts</b><span>Scored 75+ in the same region</span></div><div><b>Format</b><span>Room for 1:1s and a side dinner</span></div></div>
+<div class="scroll"><div class="cal"><div class="months"><span></span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><div id="cal"></div></div></div>
+<p class="note" style="margin-top:var(--s3)">Solid: 2027 dates published. Dashed: not announced yet, placed on the 2026 edition. Priority is my estimate.</p>
+<h3 style="margin-top:var(--s7,56px)">The play for each fair</h3>
+<div class="play"><div><small>T−4 weeks</small><p>Screen exhibitors and speakers against the radar</p></div><div><small>T−3 weeks</small><p>Book 20 minutes with the top 30–40</p></div><div><small>On site</small><p>Corridors, monthly volume, current bank</p></div><div><small>Evening</small><p>A 12-person dinner on one corridor</p></div><div><small>T+48 hours</small><p>Follow-up; qualified accounts to Sales</p></div></div>
+</section>
 <section id="v-how" hidden>
 <span class="lbl">How it works</span><h1 class="title" style="margin-top:12px">Machines research, people talk</h1>
 <p class="lede">Claude finds and ranks the accounts every morning. People have the conversations.</p>
@@ -307,8 +337,8 @@ const KEY="radar-pipeline-v1";
 let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
 const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 // views
-const views=["week","pipe","msg","how"];
-const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();if(v==='msg')drawMsg();history.replaceState(null,'','#'+v)};
+const views=["week","pipe","msg","ev","how"];
+const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();if(v==='msg')drawMsg();if(v==='ev')drawEv();history.replaceState(null,'','#'+v)};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
 // region control
 $('regs').innerHTML=REGS.map(r=>`<button aria-pressed="${r===reg}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
@@ -440,6 +470,28 @@ const drawMsg=()=>{
 $('msegs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mseg=b.dataset.g;drawMsg()};
 document.addEventListener('click',e=>{const b=e.target.closest('.mcp');if(!b)return;navigator.clipboard.writeText(b.closest('.mcard').querySelector('pre').textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select')});
 // next step per pipeline stage, filled with the account
+
+const FAIRS=[
+["Fintech Americas Miami","Latin America","Mar 16–18",2,"Miami",0,["bank","b2b","lic"],"Where LatAm banks and fintechs meet US partners. Best room for the correspondent-banking story.",3],
+["Africa Fintech Forum","Middle East & Africa","Apr 6–7",3,"Nairobi",0,["b2b","lic"],"East African payment companies and wallets; smaller, easier to get 1:1s.",2],
+["Money20/20 Asia","Southeast Asia","Apr 27–29",3,"Bangkok",0,["b2b","lic","crx"],"Largest SEA payments crowd: remittance, wallets, digital banks.",3],
+["Seamless Fintech ME","Middle East & Africa","May 25–26",4,"Dubai",0,["b2b","lic","bank"],"Gulf payments and banks; Dubai is also the regional hub for crypto licences.",2],
+["Stablecoin Conference (Bitso)","Latin America","Jun (TBC)",5,"Mexico City",1,["crx","b2b"],"Run by Bitso, a top radar account; stablecoin and B2B treasury crowd.",3],
+["Money20/20 Middle East","Middle East & Africa","from Sep 14",8,"Riyadh",0,["bank","lic","b2b"],"Saudi banks and new licensees; bank-heavy, longer sales cycles.",2],
+["TOKEN2049 Singapore","Southeast Asia","Oct (TBC)",9,"Singapore",1,["crx"],"Exchanges and OTC desks in one place. Narrow but dense for crypto.",3],
+["Seamless Africa","Middle East & Africa","Oct 25–26",9,"Johannesburg",0,["bank","b2b","lic"],"South African banks and pan-African payment companies.",2],
+["Singapore FinTech Festival","Southeast Asia","Nov (TBC)",10,"Singapore",1,["lic","bank","b2b"],"Huge and broad; go only with meetings booked in advance.",1]];
+const PRI=["","Only with meetings booked","Worth it","Go"];
+let evOpen=-1;
+const drawEv=()=>{
+  const segN={crx:"Crypto",b2b:"Cross-border",lic:"Neobanks",bank:"Banks"};
+  $('cal').innerHTML=FAIRS.map((f,i)=>{const acc=A.filter(a=>a.reg===f[1]&&a.s>=75).sort((x,y)=>y.s-x.s);
+    const fit=acc.filter(a=>f[6].includes(a.seg));
+    const row=`<button type="button" class="frow" data-ev="${i}" aria-expanded="${evOpen===i}"><span class="n"><b>${esc(f[0])}</b><small>${esc(f[1])} · ${esc(f[2])}</small></span>${Array.from({length:12},(_,m)=>m===f[3]?`<span class="dot${f[5]?' tbc':''}${f[8]===1?' lo':''}">${esc(f[4])}</span>`:'<span></span>').join('')}</button>`;
+    const det=evOpen!==i?'':`<div class="ev"><div><h4>Why go</h4><p>${esc(f[7])}</p></div><div><h4>Customer types</h4><p>${f[6].map(k=>segN[k]).join(', ')}</p></div><div><h4>From the radar</h4><p>${fit.length?fit.slice(0,5).map(a=>`${esc(a.c)} (${a.s})`).join(', '):'None yet in this region'}</p></div><div><h4>Priority</h4><div class="pri">${PRI[f[8]]}</div></div></div>`;
+    return row+det}).join('');
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const i=+b.dataset.ev;evOpen=evOpen===i?-1:i;drawEv()});
 const NEXT=["Send the day 1 email","Day 4: offer the compliance one-pager","Book 20 minutes, share the one-page flow","Qualify: corridors, monthly volume, current bank","Hand off to Sales with the brief"];
 const fill=(t,a)=>t.replace(/\[Company\]/g,a.c).replace(/\[signal\]/g,a.sig);
 const nextText=(k,a)=>{const q=SEQ(a.seg);return fill(k===0?q[0][1]:k===1?q[1][1]:k===2?"Hi [first name],\n\nThanks for the reply. Here's a one-page flow of how [Company]'s payments would move with Augustus. Would 20 minutes next week work to walk through it?":k===3?`Qualification notes for ${a.c}\n- Corridors:\n- Monthly dollar volume:\n- Current bank and pain:\n- Decision maker and timeline:\n- Compliance status (licence, KYB):`:`Hand-off: ${a.c}\nSignal: ${a.sig} (${a.when})\nWhy now: ${a.what}\nSource: ${a.url}\nQualified on: [date]\nNext step agreed: [ ]`,a)};
