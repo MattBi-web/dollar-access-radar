@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar access radar · prototype</title>
+<meta name="description" content="Prototype by Matteo Bigi: which fintechs and banks outside the US to contact this week about dollar access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink2:#444;--mute:#767676;--line:#e6e6e6;--wash:#f7f7f5;--bg:#fff;--blue:#0031f5;--blue-soft:#eef2ff;--r:6px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--s5)}
+header.bar{border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:var(--s5);height:60px}
+.brand{font-weight:600;letter-spacing:-.01em}
+.brand span{color:var(--mute);font-weight:400}
+nav{display:flex;gap:var(--s1);margin-left:auto}
+nav button{border:0;background:none;padding:var(--s2) var(--s3);border-radius:var(--r);color:var(--mute);font-weight:500;cursor:pointer}
+nav button[aria-current=page]{background:var(--wash);color:var(--ink)}
+main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
+[hidden]{display:none!important}
+.title{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.lede{color:var(--ink2);margin-top:var(--s2);max-width:60ch}
+.row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);padding:2px;margin-top:var(--s5)}
+.seg button{flex:none;white-space:nowrap;border:0;background:none;padding:6px var(--s3);border-radius:4px;color:var(--ink2);cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.list{margin-top:var(--s5);border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:28px minmax(0,1.2fr) minmax(0,2fr) 56px;gap:var(--s4);align-items:center;padding:var(--s4) var(--s2);border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.item:hover{background:var(--wash)}
+.rank{color:var(--mute);font-variant-numeric:tabular-nums}
+.name{font-weight:600}
+.where{color:var(--mute);font-size:13px}
+.why{color:var(--ink2)}
+.why b{color:var(--ink);font-weight:500}
+.score{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.score.hi{color:var(--blue)}
+.more{margin-top:var(--s4);border:0;background:none;color:var(--ink2);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){header.bar .wrap{flex-wrap:wrap;height:auto;padding-top:var(--s3);padding-bottom:var(--s2);gap:var(--s2)}nav{margin-left:-12px;overflow-x:auto}nav button{white-space:nowrap}.title{font-size:26px}main.wrap{padding-top:var(--s5)}.item{grid-template-columns:24px minmax(0,1fr) 44px}.why{grid-column:2/4;grid-row:2}}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);border-left:1px solid var(--line);padding:var(--s6);overflow:auto;display:flex;flex-direction:column;gap:var(--s5)}
+.drawer .x{position:absolute;top:var(--s4);right:var(--s4);border:0;background:none;font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:var(--r)}
+.drawer .x:hover{background:var(--wash)}
+.drawer h2{font-size:24px;letter-spacing:-.02em}
+.kv{display:grid;gap:var(--s1)}
+.drawer .kv+.kv{padding-top:var(--s4);border-top:1px solid var(--line)}
+.k{font-size:13px;color:var(--mute)}
+.msg{white-space:pre-wrap;background:var(--wash);border-radius:var(--r);padding:var(--s4);font:13px/1.55 Inter,sans-serif;color:var(--ink2);max-height:280px;overflow:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 var(--s4);border-radius:var(--r);border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#cfcfcf}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn[disabled]{opacity:.5;cursor:default}
+/* pipeline */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:var(--s4)}
+.stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.col{background:var(--wash);border-radius:var(--r);padding:var(--s3);min-height:240px;display:flex;flex-direction:column;gap:var(--s2)}
+.col h3{font-size:13px;font-weight:600;color:var(--ink2);display:flex;justify-content:space-between;padding:0 var(--s1) var(--s1)}
+.col h3 span{color:var(--mute);font-weight:400}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:grid;gap:var(--s2)}
+.card b{font-weight:600;font-size:14px}
+.card .mv{display:flex;gap:var(--s1)}
+.card .mv button{flex:1;height:28px;border:1px solid var(--line);background:var(--bg);border-radius:4px;cursor:pointer;color:var(--ink2)}
+.card .mv button:hover{border-color:#cfcfcf}
+.empty{color:var(--mute);font-size:13px;padding:var(--s2) var(--s1)}
+.blank{border:1px dashed var(--line);border-radius:var(--r);padding:var(--s7) var(--s5);text-align:center;margin-top:var(--s5);display:grid;gap:var(--s3);justify-items:center}
+@media(max-width:860px){.board{grid-template-columns:repeat(5,minmax(200px,1fr));overflow-x:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);margin-top:var(--s6)}
+.step{border-top:2px solid var(--ink);padding-top:var(--s3)}
+.step.ai{border-top-color:var(--blue)}
+.step b{display:block;font-weight:600}
+.step p{color:var(--ink2);font-size:14px;margin-top:var(--s1)}
+.step small{display:block;color:var(--mute);font-size:12px;margin-top:var(--s2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s7)}
+.three div{background:var(--wash);border-radius:var(--r);padding:var(--s5)}
+.three b{display:block;font-weight:600;margin-bottom:var(--s1)}
+.three p{color:var(--ink2);font-size:14px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<div class="brand">Dollar access radar <span>· prototype</span></div>
+<nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="how">How it works</button></nav>
+</div></header>
+
+<main class="wrap">
+<section id="v-week">
+<h1 class="title">Who to contact this week</h1>
+<p class="lede">Fintechs and banks outside the US with a fresh reason to need dollar access. Ranked by fit and timing.</p>
+<div class="seg" role="group" aria-label="Region" id="regs"></div>
+<div class="list" id="list"></div>
+<button class="more" id="more"></button>
+</section>
+
+<section id="v-pipe" hidden>
+<h1 class="title">Pipeline</h1>
+<p class="lede">Accounts you've started working. Saved in this browser.</p>
+<div id="pipe"></div>
+</section>
+
+<section id="v-how" hidden>
+<h1 class="title">How it works</h1>
+<p class="lede">Machines find and rank the accounts. People have the conversations.</p>
+<div class="steps">
+<div class="step ai"><b>Find</b><p>New funding, licences, market entries, lost correspondents.</p><small>Daily, automated</small></div>
+<div class="step ai"><b>Rank</b><p>Dollar need, timing, cross-border volume, licence, reach.</p><small>Score out of 100</small></div>
+<div class="step ai"><b>Prepare</b><p>Why now, best way in, a first message.</p><small>Drafted, then checked</small></div>
+<div class="step"><b>Meet</b><p>Outbound, fairs, small dinners, partner intros.</p><small>People</small></div>
+<div class="step"><b>Learn</b><p>What converted, by segment and region.</p><small>Weekly review</small></div>
+</div>
+<div class="three">
+<div><b>Months 1–2</b><p>Learn from Sales and current customers. Put the list on live data.</p></div>
+<div><b>Months 3–4</b><p>Dollar launch campaign. First fair run end to end.</p></div>
+<div><b>Months 5–6</b><p>Cost per qualified meeting by channel. Keep what works.</p></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Prototype by Matteo Bigi, built from public sources in December 2026. Not affiliated with Augustus. Scores are my own estimates.</div></footer>
+
+<div id="dr" hidden><div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><button class="x" data-close aria-label="Close">×</button><div id="dbody"></div></aside></div>
+
+<script>
+const S={
+crx:{n:"Crypto and stablecoin platform",o:1,p:"instant dollar and euro on- and off-ramps for your users, with settlement in stablecoins",r:"Head of Banking and Payments · Treasury · CEO"},
+b2b:{n:"Cross-border payments and FX",o:2,p:"faster, cheaper dollar settlement for your business clients, with no correspondent chain",r:"CFO · Head of Treasury · Head of Payments"},
+lic:{n:"Neobank, wallet or EMI",o:3,p:"a named US account for every one of your customers, opened via API",r:"CEO · Head of Banking Partnerships · Head of Product"},
+bank:{n:"Regional bank",o:4,p:"direct dollar clearing that replaces your correspondent and stays open 24/7",r:"Head of Correspondent Banking · Treasurer · COO"}
+};
+const A=[
+["Bitso","Latin America","Mexico · 8 countries, 2,000+ institutional clients","crx","60% of new business clients are banks","Jun 2026","stablecoin use by business clients up 81% year on year; 45% of institutional stablecoin volume is B2B and treasury",[27,20,20,12,6],"https://criptotendencia.com/2026/06/16/bitso-inaugura-la-stablecoin-conference-2026-y-declara-el-inicio-de-la-era-de-las-finanzas-hibridas-en-america-latina/"],
+["Jeeves","Latin America","Mexico · LatAm, new Madrid office","b2b","$110M Series B led by CoinFund","Oct 2026","to scale stablecoin payments across Latin America",[28,25,18,10,7],"https://gentyrecruitment.io/news/jeeves-raises-110m-series-b-funding-round"],
+["Trace Finance","Latin America","Brazil","b2b","$32M Series A led by CoinFund","Jun 2026","cross-border business payments and FX for Brazilian companies",[27,20,18,10,8],"https://newmarketpitch.com/blogs/news/cross-border-b2b-payments-funding-trends"],
+["El Dorado","Latin America","Mexico · 12 LatAm countries","b2b","$9M Series A led by Paradigm","Jun 2026","cross-border app for consumers and businesses across 12 countries",[27,20,18,8,9],"https://coinalertnews.com/news/2026/06/15/paradigm-leads-el-dorado-stablecoin-round"],
+["Takenos","Latin America","Central America focus","crx","$7M seed extension","Nov 2026","stablecoin rails, aggregating smaller markets first",[24,22,15,6,9],"https://theindustryspread.com/takenos-raises-7-million-latam-stablecoin-rails/"],
+["Belo","Latin America","Argentina → MX, CL, CO, PE, BO, PY","lic","$14M Series A led by Tether","Apr 2026","wallet holding local currencies alongside digital dollars, expanding to six markets",[25,18,14,8,8],"https://www.coindesk.com/business/2026/04/28/tether-leads-belo-s-usd14-million-raise-to-expand-stablecoin-payments-across-latin-america"],
+["Caribbean regional banks","Latin America","Segment · Caribbean Association of Banks members","bank","About 60% have lost correspondent services","Jun 2026","de-risking keeps cutting dollar access; reach through the banks' association and central bank events",[30,18,16,14,6],"https://caribbeanissues.substack.com/p/caribbean-de-risking-banking-squeeze-2026"],
+["dtcpay","Southeast Asia","Singapore · MAS Major Payment Institution","crx","$15M Series A extension","Sep 2026","stablecoin payments and settlement under a MAS licence",[26,20,17,14,8],"https://saraban.me/early-stage-fintech-funding-september-2026/"],
+["PhotonPay","Southeast Asia","Asia · exporters and marketplaces","b2b","$40M Series C","Oct 2026","payments OS linking fiat wallets, cross-border settlement, cards and APIs",[26,22,19,11,6],"https://newmarketpitch.com/blogs/news/cross-border-b2b-payments-funding-trends"],
+["Tazapay","Southeast Asia","Singapore","b2b","Series B extension","Mar 2026","cross-border B2B trade collections and escrow",[25,14,19,11,8],"https://newmarketpitch.com/blogs/news/cross-border-b2b-payments-top-startups-fundraising"],
+["UNO Digital Bank","Southeast Asia","Philippines","lic","$16.5M Series A led by Accel","Dec 2025","licensed digital bank, mostly domestic consumers today",[15,10,10,12,8],"https://e27.co/beyond-gcash-and-maya-30-emerging-fintech-startups-rewiring-money-in-the-philippines-20261111/"],
+["Rain","Middle East & Africa","Bahrain · UAE · ADGM","crx","Full VARA exchange and broker-dealer licence","Oct 2026","adds Dubai to licences in Bahrain and Abu Dhabi; AED, SAR and other Gulf currencies",[26,24,15,14,7],"https://cryptouae.guide/en/best-crypto-exchanges-uae/"],
+["Yellow Card","Middle East & Africa","20 African countries, 50+ markets","crx","Swiss AML approval, B2B only","Jun 2026","institutional gateway into stablecoin rails across emerging markets",[28,22,19,13,6],"https://www.thisdaylive.com/2026/06/24/yellow-card-secures-approval-to-offer-regulated-virtual-asset-and-related-services-in-switzerland/"],
+["Daya","Middle East & Africa","Nigeria · Africa–UAE corridor","lic","$2.4M pre-seed led by Hivemind","Jun 2026","virtual USD accounts for African businesses; Africa–UAE corridor pilot with HashKey MENA",[30,20,18,6,10],"https://tech.africa/daya-stablecoin-payments-raise/"],
+["Nigerian banks","Middle East & Africa","Segment · tier-2 banks","bank","Sub-Saharan correspondent ties down about 18%","2022–2026","Nigerian banks report difficulty keeping US dollar clearing relationships",[30,16,18,14,5],"https://www.theplatinumcapital.com/article/correspondent-banking-under-pressure-the-de-risking-crisis"],
+["Ziina","Middle East & Africa","UAE","lic","$52M Series B; central bank approvals","Nov 2026","new approvals for retail payments and exchange services",[14,24,12,14,7],"https://en.wikipedia.org/wiki/Ziina"],
+["RemotePass","Middle East & Africa","UAE · payouts in 150+ countries","b2b","$17.4M Series B","May 2026","deepening fintech capabilities in global payroll",[20,18,17,8,7],"https://gulfbusiness.com/en/2026/tech/remotepass-series-b-funding-uae-global-payroll-ai-fintech/"],
+["Grey","Middle East & Africa","Nigeria, Kenya · LatAm and SEA","lic","Expansion into LatAm and SEA","2024","virtual USD, GBP and EUR accounts for freelancers and small businesses",[28,10,16,8,8],"https://en.wikipedia.org/wiki/Grey_(company)"],
+["Alaan","Middle East & Africa","UAE","lic","In-principle SVF and payments licences","2026","moving into business banking",[18,18,12,13,7],"https://www.fwdstart.me/t/fintech"],
+["Afriex","Middle East & Africa","Nigeria · Africa","b2b","Visa partnership, 160+ markets","Nov 2025","real-time cross-border transfers",[24,10,17,8,8],"https://en.wikipedia.org/wiki/Afriex"],
+["XSquare","Middle East & Africa","UAE → Saudi Arabia","b2b","Pre-seed led by Raed Ventures","Aug 2026","B2B payment orchestration expanding into Saudi Arabia",[16,18,14,8,9],"https://techrevolt.news/articles/uae%E2%80%99s-xsquare-raises-pre-seed-to-push-b2b-payments-platform-into-saudi-arabia"]
+].map(a=>({c:a[0],reg:a[1],geo:a[2],seg:a[3],sig:a[4],when:a[5],what:a[6],p:a[7],url:a[8],s:a[7].reduce((x,y)=>x+y,0)})).sort((x,y)=>y.s-x.s);
+const R={"Bitso":"Meet at Bitso's own Stablecoin Conference (Mexico City, June); open with their B2B stablecoin data","Jeeves":"Signal outbound this month, while the round is fresh; meet at Fintech Americas Miami","Trace Finance":"Signal outbound in Portuguese; Fintech Americas Miami","El Dorado":"Signal outbound; check investor network for a warm path","Takenos":"Founder-to-founder note within two weeks of the raise","Belo":"Signal outbound in Spanish; Fintech Americas Miami","Caribbean regional banks":"Through the Caribbean Association of Banks: one talk reaches many banks with the same problem","dtcpay":"Invite to a small dinner during TOKEN2049 or the Singapore FinTech Festival","PhotonPay":"Book a meeting three weeks before Money20/20 Asia, Bangkok","Tazapay":"Money20/20 Asia; Circle Ventures led its round and Circle's founders back Augustus, so ask for an intro","UNO Digital Bank":"Nurture with content; low cross-border need today","Rain":"Seamless Middle East in Dubai, or a dinner during TOKEN2049 Dubai","Yellow Card":"Propose a partnership, not only a sale: Yellow Card is itself a network of 20 countries","Daya":"Founder-to-founder note; Africa Fintech Forum, Nairobi","Nigerian banks":"Through core banking vendors and bankers' associations; long cycle, qualify with MEDDICC","Ziina":"Seamless Middle East, Dubai","RemotePass":"Payroll use case, the path BVNK took with Deel; signal outbound","Grey":"Africa Fintech Forum; lead with the cost of USD accounts","Alaan":"Seamless Middle East; time it with the final licence","Afriex":"Signal outbound; lead with US dollar settlement for its corridors","XSquare":"Money20/20 Middle East, Riyadh, as it enters Saudi Arabia"};
+const msg=a=>{const g=S[a.seg];const bank=a.seg==='bank';
+const open=bank?`Many banks in your region have lost dollar correspondents in the last few years, and the ones left are slow, closed on weekends and expensive.`:`Congrats on the news (${a.sig}, ${a.when}). Teams at your stage usually hit the same wall as volume grows: dollar settlement through correspondent chains that take days and cost several percent per corridor.`;
+const who=bank?'[bank name]':a.c;
+return `Subject: ${who} × direct dollar clearing
+
+Hi [first name],
+
+${open}
+
+Augustus is building a US national bank for exactly this: ${g.p}. Accounts and payments run via API on SWIFT, ACH, SEPA and stablecoins. We already clear euros for institutions like Kraken and are moving to direct dollar clearing.
+
+Would a one-page flow of how ${who} would move dollars with us be useful?
+
+[signature]
+Reply "no" and I won't follow up.
+
+---
+LinkedIn note (300 characters):
+Hi [first name], ${bank?'I work on direct dollar clearing for banks that lost their correspondents':`saw ${a.c}'s news (${a.sig.toLowerCase()}), congrats. I work on dollar clearing for fintechs in ${a.reg}`}. Happy to share what we see on settlement time and cost in your corridors.
+
+---
+Follow-up, day 4: offer a one-page summary on KYC/KYB, where funds sit and settlement.
+Follow-up, day 9: the Kraken case, then a short close on day 16.
+Fair: invite to meet at the next regional fair${bank?' or banking association event':''}.
+WhatsApp: only after a first reply.`};
+const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const short={"Latin America":"Latin America","Southeast Asia":"Southeast Asia","Middle East & Africa":"Middle East & Africa"};
+const REGS=["All","Latin America","Southeast Asia","Middle East & Africa"];
+let reg="All",all=false;
+const STG=["Signal","Contacted","Replied","Meeting","Qualified"];
+const KEY="radar-pipeline-v1";
+let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+// views
+const views=["week","pipe","how"];
+const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();history.replaceState(null,'','#'+v)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+// region control
+$('regs').innerHTML=REGS.map(r=>`<button aria-pressed="${r===reg}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+$('regs').onclick=e=>{const b=e.target.closest('button');if(!b)return;reg=b.dataset.r;$('regs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===reg));drawList()};
+const drawList=()=>{
+  const L=A.filter(a=>reg==='All'||a.reg===reg);
+  const V=all?L:L.slice(0,5);
+  $('list').innerHTML=V.map((a,i)=>`<button class="item" data-i="${A.indexOf(a)}"><span class="rank">${i+1}</span><span><span class="name">${esc(a.c)}</span><br><span class="where">${esc(a.geo)}</span></span><span class="why"><b>${esc(a.sig)}</b> · ${esc(a.when)}</span><span class="score${a.s>=80?' hi':''}">${a.s}</span></button>`).join('');
+  $('more').hidden=L.length<=5;$('more').textContent=all?'Show top 5 only':`Show all ${L.length}`;
+};
+$('more').onclick=()=>{all=!all;drawList()};
+$('list').onclick=e=>{const b=e.target.closest('.item');if(b)open(+b.dataset.i)};
+// drawer
+const open=i=>{const a=A[i],inP=!!P[a.c];
+  $('dbody').innerHTML=`<div class="kv"><span class="k">${esc(a.geo)} · ${esc(S[a.seg].n)}</span><h2 id="dt">${esc(a.c)}</h2></div>
+<div class="kv"><span class="k">Why now</span><p><b>${esc(a.sig)}</b> · ${esc(a.when)}</p><p style="color:var(--ink2)">${esc(a.what.charAt(0).toUpperCase()+a.what.slice(1))}</p></div>
+${R[a.c]?`<div class="kv"><span class="k">Best way in</span><p>${esc(R[a.c])}</p></div>`:''}
+<div class="kv"><span class="k">Who to reach</span><p>${esc(S[a.seg].r)}</p></div>
+<div class="kv"><span class="k">First message (draft)</span><div class="msg" id="dm">${esc(msg(a))}</div></div>
+<div class="row"><button class="btn primary" id="dadd"${inP?' disabled':''}>${inP?'In pipeline':'Add to pipeline'}</button><button class="btn" id="dcopy">Copy message</button>${/^https:\/\//.test(a.url)?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Source</a>`:''}</div>
+<p class="k">Score ${a.s}/100</p>`;
+  $('dr').hidden=false;$('dr').querySelector('.x').focus();
+  $('dadd').onclick=()=>{P[a.c]={stage:0,t:Date.now()};saveP();$('dadd').disabled=true;$('dadd').textContent='In pipeline'};
+  $('dcopy').onclick=()=>navigator.clipboard.writeText($('dm').textContent).then(()=>$('dcopy').textContent='Copied',()=>$('dcopy').textContent='Select the text');
+};
+const close=()=>{$('dr').hidden=true};
+$('dr').addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dr').hidden)close()});
+// pipeline
+const drawPipe=()=>{
+  const names=Object.keys(P).filter(n=>A.some(a=>a.c===n));
+  if(!names.length){$('pipe').innerHTML=`<div class="blank"><b>No accounts yet</b><p class="lede" style="margin:0">Open an account in This week and add it to the pipeline.</p><button class="btn primary" id="gotoweek">Go to this week</button></div>`;$('gotoweek').onclick=()=>show('week');return}
+  const n=s=>names.filter(x=>P[x].stage>=s).length;
+  const rate=n(1)?Math.round(n(2)/n(1)*100)+'%':'–';
+  $('pipe').innerHTML=`<div class="stats"><div class="stat"><b>${names.length}</b><span>Accounts</span></div><div class="stat"><b>${n(1)}</b><span>Contacted</span></div><div class="stat"><b>${rate}</b><span>Reply rate</span></div><div class="stat"><b>${n(3)}</b><span>Meetings</span></div></div>
+<div class="board">${STG.map((s,k)=>{const C=names.filter(x=>P[x].stage===k);return `<div class="col"><h3>${s}<span>${C.length}</span></h3>${C.map(x=>`<div class="card"><b>${esc(x)}</b><div class="mv"><button data-n="${esc(x)}" data-d="-1" aria-label="Move ${esc(x)} back"${k===0?' disabled':''}>←</button><button data-n="${esc(x)}" data-d="1" aria-label="Move ${esc(x)} forward"${k===STG.length-1?' disabled':''}>→</button></div></div>`).join('')||'<p class="empty">Nothing here</p>'}</div>`}).join('')}</div>`;
+};
+$('pipe').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const p=P[b.dataset.n];p.stage=Math.max(0,Math.min(STG.length-1,p.stage+ +b.dataset.d));saveP();drawPipe()});
+drawList();
+const h=location.hash.slice(1);if(views.includes(h))show(h);
+</script>
+</body>
+</html>

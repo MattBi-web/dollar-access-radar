@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: dollar-access-radar
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
