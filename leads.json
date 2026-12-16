@@ -1,0 +1,123 @@
+{
+ "updated": "2026-12-16T05:38:00Z",
+ "runs": [
+  {
+   "date": "2026-12-15",
+   "added": 5
+  },
+  {
+   "date": "2026-12-16",
+   "added": 4
+  }
+ ],
+ "leads": [
+  {
+   "c": "Absa",
+   "reg": "Middle East & Africa",
+   "s": 62,
+   "seg": "bank",
+   "sig": "TerraPay deal to grow from 18 to 155+ cross-border payment corridors",
+   "url": "https://techcentral.co.za/absa-terrapay-cross-border-payments/289487/",
+   "what": "South African banking group with banks in 10 African countries; the new corridors roll out in phases from 2027 and the first countries are not yet named.",
+   "found": "2026-12-16",
+   "geo": "South Africa · banks in 10 countries",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Clea",
+   "reg": "Middle East & Africa",
+   "s": 80,
+   "seg": "b2b",
+   "sig": "Canadian MSB registration (FINTRAC) as volume passes $60M",
+   "url": "https://techcabal.com/2026/12/09/clea-money-service-business-canada/",
+   "what": "Nigerian startup that helps African businesses pay overseas suppliers; it added China and Hong Kong dollar routes in November and is already US MSB-registered.",
+   "found": "2026-12-15",
+   "geo": "Nigeria · supplier payments",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "CodeCoin",
+   "reg": "Middle East & Africa",
+   "s": 67,
+   "seg": "crx",
+   "sig": "Central Bank of Bahrain in-principle approval to issue stablecoins",
+   "url": "https://ohsem.me/2026/12/codecoin-receives-in-principle-approval-from-the-central-bank-of-bahrain-for-a-stablecoin-issuer-license",
+   "what": "Hong Kong-headquartered cross-border payments infrastructure provider, approved through its Bahrain entity; it cannot issue until final authorisation and publishes no volumes.",
+   "found": "2026-12-16",
+   "geo": "Bahrain · Hong Kong HQ",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Finmo",
+   "reg": "Southeast Asia",
+   "s": 81,
+   "seg": "b2b",
+   "sig": "MAS in-principle approval for a licence to offer FX forwards and swaps",
+   "url": "https://fintechnews.sg/143980/regtech/finmo-mas-capital-markets-services-licence/",
+   "what": "Singapore treasury and payments platform, already a MAS Major Payment Institution, says businesses move over $1bn a month through it; the new licence is not yet final.",
+   "found": "2026-12-15",
+   "geo": "Singapore · treasury and payments",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Luno",
+   "reg": "Middle East & Africa",
+   "s": 72,
+   "seg": "crx",
+   "sig": "Full Nigerian SEC registration as a digital assets exchange (Luno Nigeria)",
+   "url": "https://techeconomy.ng/luno-nigeria-secures-full-sec-licence-as-digital-assets-exchange",
+   "what": "Africa-founded crypto platform says the licence supports partnerships with banks and enterprises, including stablecoin and treasury services.",
+   "found": "2026-12-15",
+   "geo": "Nigeria · crypto platform",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "NALA",
+   "reg": "Middle East & Africa",
+   "s": 83,
+   "seg": "b2b",
+   "sig": "Buys FCA-authorised MonRemit, gaining a UK licence and Asia payout corridors",
+   "url": "https://launchbaseafrica.com/2026/12/14/nala-secures-uk-regulatory-foothold-with-monremit-deal-ahead-of-stablecoin-rules/",
+   "what": "Tanzanian-founded payments company says it processes over $1bn a month and runs Rafiki, a B2B payout network for Africa and Asia using stablecoin settlement.",
+   "found": "2026-12-15",
+   "geo": "Tanzania · Africa and Asia payouts",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Pave Bank",
+   "reg": "Middle East & Africa",
+   "s": 74,
+   "seg": "lic",
+   "sig": "ADGM in-principle approval for a UAE branch, plus a new strategic investor",
+   "url": "https://fintechnews.sg/143597/digital-banking-news-singapore/pave-bank-adgm-uae-branch-approval/",
+   "what": "Georgia-licensed digital bank for businesses using fiat and digital assets, entering the UAE; the branch is limited to advisory and arranging, and still needs final permission to open.",
+   "found": "2026-12-16",
+   "geo": "UAE · Georgia-licensed bank",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Quidax",
+   "reg": "Middle East & Africa",
+   "s": 82,
+   "seg": "crx",
+   "sig": "Full Nigerian SEC registration as a digital assets exchange",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3418923/0/en/quidax-becomes-nigeria-s-first-fully-registered-digital-assets-exchange.html",
+   "what": "Nigerian exchange with an OTC desk and white-label stablecoin infrastructure for businesses, which it says covers 21+ countries and 14+ currencies.",
+   "found": "2026-12-15",
+   "geo": "Nigeria · exchange and OTC desk",
+   "when": "Dec 2026"
+  },
+  {
+   "c": "Triple-A",
+   "reg": "Southeast Asia",
+   "s": 84,
+   "seg": "crx",
+   "sig": "Full VARA broker-dealer licence in Dubai; plans to expand there",
+   "url": "https://www.prnewswire.com/news-releases/triple-a-receives-full-vara-licence-for-broker-dealer-services-in-dubai-302968485.html",
+   "what": "Singapore-licensed stablecoin payments provider (MAS Major Payment Institution) that says it serves 1,000+ enterprise customers; it also holds EU licences and US state money transmitter licences.",
+   "found": "2026-12-16",
+   "geo": "Singapore · stablecoin payments",
+   "when": "Dec 2026"
+  }
+ ]
+}

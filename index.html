@@ -21,7 +21,8 @@ header.bar{border-bottom:1px solid var(--line)}
 header.bar .wrap{display:flex;align-items:center;gap:var(--s5);height:60px}
 .brand{font-weight:600;letter-spacing:-.01em}
 .brand span{color:var(--mute);font-weight:400}
-nav{display:flex;gap:var(--s1);margin-left:auto}
+nav{display:flex;gap:var(--s1)}
+.key{margin-left:auto}
 nav button{border:0;background:none;padding:var(--s2) var(--s3);border-radius:var(--r);color:var(--mute);font-weight:500;cursor:pointer}
 nav button[aria-current=page]{background:var(--wash);color:var(--ink)}
 main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
@@ -88,20 +89,54 @@ main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
 .three b{display:block;font-weight:600;margin-bottom:var(--s1)}
 .three p{color:var(--ink2);font-size:14px}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);flex-wrap:wrap}
+.filters{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.filters .seg{margin-top:0}
+.key{display:inline-flex;align-items:center;gap:var(--s2);border:1px solid var(--line);background:var(--bg);border-radius:var(--r);height:36px;padding:0 var(--s3);cursor:pointer;font-weight:500;color:var(--ink2)}
+.key i{width:8px;height:8px;border-radius:50%;background:#c8c8c8}
+.key.on i{background:#16a34a}
+.tag{display:inline-block;font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:1px 6px;margin-left:var(--s2);vertical-align:2px}
+.status{font-size:13px;color:var(--ink2);margin-top:var(--s3);min-height:20px}
+.status.err{color:#b91c1c}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:var(--s5)}
+.modal .box{position:relative;background:var(--bg);border-radius:8px;border:1px solid var(--line);padding:var(--s6);width:min(460px,100%);display:grid;gap:var(--s4)}
+.modal input[type=password]{height:40px;border:1px solid var(--line);border-radius:var(--r);padding:0 var(--s3);font:inherit;width:100%}
+.modal label.ck{display:flex;gap:var(--s2);align-items:center;font-size:14px;color:var(--ink2)}
+.note{font-size:13px;color:var(--mute)}
+.gen{display:grid;gap:var(--s4)}
+.facts{margin:0;padding-left:18px;color:var(--ink2);font-size:14px;display:grid;gap:var(--s1)}
+.srcs{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px}
+.srcs a{color:var(--ink2)}
+.ppl{display:grid;gap:var(--s2)}
+.ppl div{font-size:14px}.ppl span{color:var(--mute)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #cfd8ff;border-top-color:var(--blue);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.live{margin-top:var(--s6);display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.src-box{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--s5);border:1px solid var(--line);border-radius:8px;padding:var(--s5);margin-top:var(--s6)}
+.src-box b{display:block;font-weight:600;margin-bottom:var(--s2)}
+.src-box p{color:var(--ink2);font-size:14px;max-width:62ch}
+.src-stats{display:grid;gap:var(--s2);align-content:start}
+.src-stats div{display:flex;justify-content:space-between;gap:var(--s3);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:var(--s2)}
+.src-stats div span{color:var(--mute)}
+@media(max-width:860px){.src-box{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <div class="brand">Dollar access radar <span>· prototype</span></div>
-<nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="how">How it works</button></nav>
+<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="how">How it works</button></nav>
 </div></header>
 
 <main class="wrap">
 <section id="v-week">
-<h1 class="title">Who to contact this week</h1>
-<p class="lede">Fintechs and banks outside the US with a fresh reason to need dollar access. Ranked by fit and timing.</p>
-<div class="seg" role="group" aria-label="Region" id="regs"></div>
+<div class="top-row"><div><h1 class="title">Who to contact this week</h1>
+<p class="lede">Fintechs and banks outside the US with a fresh reason to need dollar access. Ranked by fit and timing.</p></div>
+<button class="btn primary" id="find" type="button">Find new signals</button></div>
+<div class="filters"><div class="seg" role="group" aria-label="Region" id="regs"></div><div class="seg" role="group" aria-label="Customer type" id="segs"></div></div>
+<p class="status" id="fstat" role="status"></p>
 <div class="list" id="list"></div>
 <button class="more" id="more"></button>
 </section>
@@ -115,6 +150,11 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 <section id="v-how" hidden>
 <h1 class="title">How it works</h1>
 <p class="lede">Machines find and rank the accounts. People have the conversations.</p>
+<div class="src-box" id="srcbox">
+<div><b>Sourcing runs on Claude, every morning</b>
+<p>A scheduled Claude task searches the web at 6:36 Paris time for funding rounds, new licences, market entries and lost correspondents in Latin America, Southeast Asia and the Middle East &amp; Africa. It keeps only signals from the last week with a public source, scores each one on the five weights, skips accounts already listed, and publishes them to this page.</p></div>
+<div class="src-stats" id="srcstats"><span class="note">Waiting for the latest run…</span></div>
+</div>
 <div class="steps">
 <div class="step ai"><b>Find</b><p>New funding, licences, market entries, lost correspondents.</p><small>Daily, automated</small></div>
 <div class="step ai"><b>Rank</b><p>Dollar need, timing, cross-border volume, licence, reach.</p><small>Score out of 100</small></div>
@@ -122,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 <div class="step"><b>Meet</b><p>Outbound, fairs, small dinners, partner intros.</p><small>People</small></div>
 <div class="step"><b>Learn</b><p>What converted, by segment and region.</p><small>Weekly review</small></div>
 </div>
+<div class="live"><button class="btn" type="button" id="find2">Run Find, Rank and Prepare now</button><span class="note">Uses your Claude key. Results appear in This week, tagged New.</span></div>
 <div class="three">
 <div><b>Months 1–2</b><p>Learn from Sales and current customers. Put the list on live data.</p></div>
 <div><b>Months 3–4</b><p>Dollar launch campaign. First fair run end to end.</p></div>
@@ -132,6 +173,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 
 <footer><div class="wrap">Prototype by Matteo Bigi, built from public sources in December 2026. Not affiliated with Augustus. Scores are my own estimates.</div></footer>
 
+<div class="modal" id="km" hidden><div class="scrim" data-kclose></div><div class="box" role="dialog" aria-modal="true" aria-labelledby="kt">
+<h2 id="kt" style="font-size:20px">Connect your Claude API key</h2>
+<p class="note">Create a key at console.anthropic.com. It stays in this browser and is sent only to api.anthropic.com. Calls are billed to your Anthropic account.</p>
+<input type="password" id="kin" placeholder="sk-ant-..." autocomplete="off" aria-label="Claude API key">
+<label class="ck"><input type="checkbox" id="krem"> Remember on this device</label>
+<div class="row"><button class="btn primary" id="ksave" type="button">Connect</button><button class="btn" id="kclear" type="button">Disconnect</button><button class="btn" data-kclose type="button">Cancel</button></div>
+</div></div>
 <div id="dr" hidden><div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dt"><button class="x" data-close aria-label="Close">×</button><div id="dbody"></div></aside></div>
 
 <script>
@@ -194,7 +242,12 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const $=id=>document.getElementById(id);
 const short={"Latin America":"Latin America","Southeast Asia":"Southeast Asia","Middle East & Africa":"Middle East & Africa"};
 const REGS=["All","Latin America","Southeast Asia","Middle East & Africa"];
-let reg="All",all=false;
+let reg="All",seg="All",all=false;
+const SEGS=[["All","All types"],["crx","Crypto"],["b2b","Cross-border"],["lic","Neobanks"],["bank","Banks"]];
+// leads found with Claude, kept in this browser
+const NKEY="radar-new-v1";let NEW=[];try{NEW=JSON.parse(localStorage.getItem(NKEY)||"[]")}catch(e){NEW=[]}
+const saveNew=()=>{try{localStorage.setItem(NKEY,JSON.stringify(NEW))}catch(e){}};
+NEW.forEach(n=>{if(!A.some(a=>a.c===n.c))A.push(n)});A.sort((x,y)=>y.s-x.s);
 const STG=["Signal","Contacted","Replied","Meeting","Qualified"];
 const KEY="radar-pipeline-v1";
 let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
@@ -206,10 +259,13 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(
 // region control
 $('regs').innerHTML=REGS.map(r=>`<button aria-pressed="${r===reg}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
 $('regs').onclick=e=>{const b=e.target.closest('button');if(!b)return;reg=b.dataset.r;$('regs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r===reg));drawList()};
+$('segs').innerHTML=SEGS.map(x=>`<button aria-pressed="${x[0]===seg}" data-g="${x[0]}">${x[1]}</button>`).join('');
+$('segs').onclick=e=>{const b=e.target.closest('button');if(!b)return;seg=b.dataset.g;$('segs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===seg));drawList()};
 const drawList=()=>{
-  const L=A.filter(a=>reg==='All'||a.reg===reg);
+  const L=A.filter(a=>(reg==='All'||a.reg===reg)&&(seg==='All'||a.seg===seg));
   const V=all?L:L.slice(0,5);
-  $('list').innerHTML=V.map((a,i)=>`<button class="item" data-i="${A.indexOf(a)}"><span class="rank">${i+1}</span><span><span class="name">${esc(a.c)}</span><br><span class="where">${esc(a.geo)}</span></span><span class="why"><b>${esc(a.sig)}</b> · ${esc(a.when)}</span><span class="score${a.s>=80?' hi':''}">${a.s}</span></button>`).join('');
+  $('list').innerHTML=V.map((a,i)=>`<button class="item" data-i="${A.indexOf(a)}"><span class="rank">${i+1}</span><span><span class="name">${esc(a.c)}</span>${a.src==='claude'?'<span class="tag">New</span>':''}${a.src==='auto'?`<span class="tag">Found by Claude · ${esc(fmtD(a.found))}</span>`:''}<br><span class="where">${esc(a.geo)}</span></span><span class="why"><b>${esc(a.sig)}</b> · ${esc(a.when)}</span><span class="score${a.s>=80?' hi':''}">${a.s}</span></button>`).join('');
+  if(!L.length)$('list').innerHTML='<p class="status">No accounts for this filter yet.</p>';
   $('more').hidden=L.length<=5;$('more').textContent=all?'Show top 5 only':`Show all ${L.length}`;
 };
 $('more').onclick=()=>{all=!all;drawList()};
@@ -220,11 +276,12 @@ const open=i=>{const a=A[i],inP=!!P[a.c];
 <div class="kv"><span class="k">Why now</span><p><b>${esc(a.sig)}</b> · ${esc(a.when)}</p><p style="color:var(--ink2)">${esc(a.what.charAt(0).toUpperCase()+a.what.slice(1))}</p></div>
 ${R[a.c]?`<div class="kv"><span class="k">Best way in</span><p>${esc(R[a.c])}</p></div>`:''}
 <div class="kv"><span class="k">Who to reach</span><p>${esc(S[a.seg].r)}</p></div>
-<div class="kv"><span class="k">First message (draft)</span><div class="msg" id="dm">${esc(msg(a))}</div></div>
+<div class="kv"><span class="k">First message</span><div class="msg" id="dm">${esc(msg(a))}</div><div class="row" style="margin-top:var(--s2)"><button class="btn" id="dgen" type="button">Research and rewrite with Claude</button></div><div id="dout"></div></div>
 <div class="row"><button class="btn primary" id="dadd"${inP?' disabled':''}>${inP?'In pipeline':'Add to pipeline'}</button><button class="btn" id="dcopy">Copy message</button>${/^https:\/\//.test(a.url)?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Source</a>`:''}</div>
 <p class="k">Score ${a.s}/100</p>`;
   $('dr').hidden=false;$('dr').querySelector('.x').focus();
   $('dadd').onclick=()=>{P[a.c]={stage:0,t:Date.now()};saveP();$('dadd').disabled=true;$('dadd').textContent='In pipeline'};
+  $('dgen').onclick=()=>genBrief(a);
   $('dcopy').onclick=()=>navigator.clipboard.writeText($('dm').textContent).then(()=>$('dcopy').textContent='Copied',()=>$('dcopy').textContent='Select the text');
 };
 const close=()=>{$('dr').hidden=true};
@@ -240,6 +297,74 @@ const drawPipe=()=>{
 <div class="board">${STG.map((s,k)=>{const C=names.filter(x=>P[x].stage===k);return `<div class="col"><h3>${s}<span>${C.length}</span></h3>${C.map(x=>`<div class="card"><b>${esc(x)}</b><div class="mv"><button data-n="${esc(x)}" data-d="-1" aria-label="Move ${esc(x)} back"${k===0?' disabled':''}>←</button><button data-n="${esc(x)}" data-d="1" aria-label="Move ${esc(x)} forward"${k===STG.length-1?' disabled':''}>→</button></div></div>`).join('')||'<p class="empty">Nothing here</p>'}</div>`}).join('')}</div>`;
 };
 $('pipe').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const p=P[b.dataset.n];p.stage=Math.max(0,Math.min(STG.length-1,p.stage+ +b.dataset.d));saveP();drawPipe()});
+// ---------- Claude, bring your own key ----------
+let KEY_MEM='';const KK='radar-claude-key';
+const getKey=()=>KEY_MEM||(()=>{try{return localStorage.getItem(KK)||''}catch(e){return ''}})();
+const paintKey=()=>{const on=!!getKey();$('keybtn').classList.toggle('on',on);$('keybtn').querySelector('span').textContent=on?'Claude connected':'Connect Claude'};
+const openKey=()=>{$('km').hidden=false;$('kin').value='';$('kin').focus()};
+$('keybtn').onclick=openKey;
+$('km').addEventListener('click',e=>{if(e.target.closest('[data-kclose]'))$('km').hidden=true});
+$('ksave').onclick=()=>{const k=$('kin').value.trim();if(!/^sk-ant-/.test(k)){$('kin').focus();return}KEY_MEM=k;try{$('krem').checked?localStorage.setItem(KK,k):localStorage.removeItem(KK)}catch(e){}$('km').hidden=true;paintKey()};
+$('kclear').onclick=()=>{KEY_MEM='';try{localStorage.removeItem(KK)}catch(e){}$('km').hidden=true;paintKey()};
+paintKey();
+const MODEL='claude-sonnet-5-5';
+const callClaude=async(prompt,search)=>{
+  const k=getKey();if(!k){openKey();throw new Error('nokey')}
+  const body={model:MODEL,max_tokens:4000,messages:[{role:'user',content:prompt}]};
+  if(search)body.tools=[{type:'web_search_20250305',name:'web_search',max_uses:6}];
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(search&&r.status===400&&/tool/i.test(JSON.stringify(j)))return callClaude(prompt,false);throw new Error((j.error&&j.error.message)||('HTTP '+r.status))}
+  const txt=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
+  const m=txt.match(/[\[{][\s\S]*[\]}]/);if(!m)throw new Error('The answer had no data. Try again.');
+  return JSON.parse(m[0]);
+};
+const AUG='Augustus is a US national bank in formation (conditional OCC approval, May 2026; $180M Series B, July 2026). It gives fintechs and banks outside the US dollar and euro accounts, a named virtual account per end customer and direct dollar clearing via API, on SWIFT, ACH, Fedwire, SEPA and stablecoin rails. Euro clearing is live; Kraken uses it for instant euro payments. Dollar clearing starts at final approval.';
+const okUrl=u=>/^https:\/\//.test(String(u||''));
+// Find: new accounts with a dated signal
+const find=async()=>{
+  const st=$('fstat');st.className='status';st.innerHTML='<span class="spin"></span>Searching the web for new signals in the last 30 days…';
+  $('find').disabled=true;$('find2').disabled=true;
+  const known=A.map(a=>a.c).join(', ');
+  const prompt=`${AUG}\n\nFind up to 5 companies in Latin America, Southeast Asia, or the Middle East & Africa that announced a buying signal in the last 30 days: a funding round, a new licence (VARA, MAS, CNBV, Banco Central do Brasil, CBN...), entry into a new country or corridor, or losing a correspondent or sponsor bank. Segments: crypto exchanges, OTC desks and stablecoin platforms; cross-border payments and FX; neobanks, wallets and e-money institutions; regional banks. Skip these: ${known}. Only companies backed by a public https source you found; never invent anything.\nScore each out of 100 as the sum of: need for dollar access (0-30), freshness of the signal (0-25), cross-border volume (0-20), regulatory readiness (0-15), reachability (0-10).\nReply with only a JSON array: [{"c":"company","geo":"country · short context","reg":"Latin America|Southeast Asia|Middle East & Africa","seg":"crx|b2b|lic|bank","s":0,"sig":"signal under 70 characters","when":"Mon YYYY","what":"one sentence of context","url":"https://..."}]`;
+  try{const L=await callClaude(prompt,true);let n=0;
+    (Array.isArray(L)?L:[]).forEach(x=>{if(!x||!x.c||A.some(a=>a.c===x.c)||!okUrl(x.url)||!S[x.seg])return;
+      const a={c:String(x.c).slice(0,80),geo:String(x.geo||'').slice(0,90),reg:["Latin America","Southeast Asia","Middle East & Africa"].includes(x.reg)?x.reg:'Latin America',seg:x.seg,s:Math.max(0,Math.min(100,parseInt(x.s)||0)),sig:String(x.sig||'').slice(0,90),when:String(x.when||'').slice(0,12),what:String(x.what||'').slice(0,240),url:x.url,src:'claude'};
+      A.push(a);NEW.push(a);n++});
+    A.sort((x,y)=>y.s-x.s);saveNew();all=true;drawList();
+    st.textContent=n?`Added ${n} new account${n>1?'s':''}, tagged New. Check each source before reaching out.`:'No new qualifying signals found this time.';
+  }catch(e){if(e.message!=='nokey'){st.className='status err';st.textContent='Could not search: '+e.message}else st.textContent=''}
+  $('find').disabled=false;$('find2').disabled=false;
+};
+$('find').onclick=find;$('find2').onclick=()=>{show('week');find()};
+// Prepare: research one account and write the messages
+const genBrief=async a=>{
+  const out=$('dout'),b=$('dgen');b.disabled=true;out.innerHTML='<p class="status"><span class="spin"></span>Researching and writing, this can take a minute…</p>';
+  const prompt=`${AUG}\n\nPrepare one outbound account for the Augustus Growth team. Account: ${a.c} (${a.geo}). Segment: ${S[a.seg].n}. Known signal: ${a.sig} (${a.when}). Search the web for current public facts first.\nReply with only this JSON: {"why_now":"one sentence","corridors":["up to 4"],"banking_today":"publicly known banking or payment partners, or not public","facts":["3 to 5 short facts, each from a source"],"contacts":[{"name":"","title":"","source":"https://... page naming them in this role"}],"email":{"subject":"2 to 5 words, lowercase","body":"under 110 words, plain text, opens with their news or corridor, no meeting request, offers a one-page flow, ends with: Reply no and I won't write again."},"linkedin":"under 280 characters","sources":[{"title":"","url":"https://..."}]}\nRules: never invent facts, numbers or people. Contacts only if a public page names them in the buyer roles (${S[a.seg].r}); never emails or phone numbers. Do not claim Augustus customers other than Kraken. Use [first name] for the contact.`;
+  try{const d=await callClaude(prompt,true);const em=d.email||{};
+    const ppl=(Array.isArray(d.contacts)?d.contacts:[]).filter(c=>c&&c.name).slice(0,3);
+    const src=(Array.isArray(d.sources)?d.sources:[]).filter(x=>x&&okUrl(x.url)).slice(0,5);
+    $('dm').textContent=`Subject: ${em.subject||''}\n\n${em.body||''}`;
+    out.innerHTML=`<div class="gen">
+<div class="kv"><span class="k">Why now, researched</span><p>${esc(d.why_now)}</p></div>
+<div class="kv"><span class="k">Corridors · banking today</span><p>${(Array.isArray(d.corridors)?d.corridors:[]).map(esc).join(', ')||'not public'} · ${esc(d.banking_today||'not public')}</p></div>
+${Array.isArray(d.facts)&&d.facts.length?`<ul class="facts">${d.facts.slice(0,5).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+<div class="kv"><span class="k">LinkedIn note</span><div class="msg" id="dl">${esc(d.linkedin||'')}</div></div>
+${ppl.length?`<div class="kv"><span class="k">Who holds the role (public pages)</span><div class="ppl">${ppl.map(c=>`<div>${esc(c.name)} <span>· ${esc(c.title)}</span> ${okUrl(c.source)?`<a href="${esc(c.source)}" target="_blank" rel="noopener">where named</a>`:''}</div>`).join('')}</div></div>`:''}
+${src.length?`<div class="srcs">${src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`).join('')}</div>`:''}
+<p class="note">Written by Claude from public sources. Check before sending.</p></div>`;
+    b.textContent='Rewrite again';
+  }catch(e){out.innerHTML=e.message==='nokey'?'':`<p class="status err">Could not prepare: ${esc(e.message)}</p>`}
+  b.disabled=false;
+};
+const fmtD=d=>{try{return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}catch(e){return d}};
+fetch('leads.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.leads))return;
+  let n=0;j.leads.forEach(x=>{if(!x||!x.c||A.some(a=>a.c===x.c)||!S[x.seg]||!/^https:\/\//.test(x.url||''))return;
+    A.push({c:String(x.c),geo:String(x.geo||x.reg),reg:x.reg,seg:x.seg,s:+x.s||0,sig:String(x.sig||''),when:String(x.when||''),what:String(x.what||''),url:x.url,src:'auto',found:String(x.found||'')});n++});
+  A.sort((x,y)=>y.s-x.s);drawList();
+  const last=(j.runs||[]).slice(-1)[0];
+  $('srcstats').innerHTML=`<div><span>Last run</span><b>${esc(last?fmtD(last.date):'–')}</b></div><div><span>Added in last run</span><b>${esc(last?last.added:0)}</b></div><div><span>Found by Claude so far</span><b>${j.leads.length}</b></div><div><span>Runs</span><b>${(j.runs||[]).length}</b></div>`;
+}).catch(()=>{$('srcstats').innerHTML='<span class="note">Latest run not available.</span>'});
 drawList();
 const h=location.hash.slice(1);if(views.includes(h))show(h);
 </script>
