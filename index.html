@@ -6,12 +6,12 @@
 <title>Dollar access radar · prototype</title>
 <meta name="description" content="Prototype by Matteo Bigi: which fintechs and banks outside the US to contact this week about dollar access.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--ink2:#444;--mute:#767676;--line:#e6e6e6;--wash:#f7f7f5;--bg:#fff;--blue:#0031f5;--blue-soft:#eef2ff;--r:6px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+:root{--ink:#121212;--ink2:#3d3d3d;--mute:#707070;--line:#e8e8e8;--wash:#f7f7f7;--bg:#fcfcfc;--mono:"Geist Mono",ui-monospace,monospace;--blue:#0031f5;--blue-soft:#eef2ff;--r:6px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{font:400 15px/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit}
 a{color:inherit}
@@ -54,7 +54,7 @@ main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
 .kv{display:grid;gap:var(--s1)}
 .drawer .kv+.kv{padding-top:var(--s4);border-top:1px solid var(--line)}
 .k{font-size:13px;color:var(--mute)}
-.msg{white-space:pre-wrap;background:var(--wash);border-radius:var(--r);padding:var(--s4);font:13px/1.55 Inter,sans-serif;color:var(--ink2);max-height:280px;overflow:auto}
+.msg{white-space:pre-wrap;background:var(--wash);border-radius:var(--r);padding:var(--s4);font:13px/1.55 Geist,sans-serif;color:var(--ink2);max-height:280px;overflow:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 var(--s4);border-radius:var(--r);border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer;text-decoration:none}
 .btn:hover{border-color:#cfcfcf}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -121,20 +121,66 @@ main.wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
 .src-stats div{display:flex;justify-content:space-between;gap:var(--s3);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:var(--s2)}
 .src-stats div span{color:var(--mute)}
 @media(max-width:860px){.src-box{grid-template-columns:minmax(0,1fr)}}
+/* Augustus-inspired layer */
+.title{font-size:clamp(36px,5.4vw,72px);font-weight:700;letter-spacing:-.055em;line-height:.95}
+.lbl{font:500 12px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lbl::before{content:"// "}
+.k{font:500 11px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.btn{height:40px;border-radius:4px;font-weight:500;letter-spacing:-.01em;padding:0 0 0 14px;overflow:hidden;gap:0}
+.btn .arw{display:grid;place-items:center;width:40px;height:40px;margin-left:14px;border-left:1px solid var(--line)}
+.btn.primary .arw{border-left-color:#2c2c2c}
+.btn:not(:has(.arw)){padding:0 14px}
+.btn:hover .arw{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--ink)}
+.seg button{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px}
+.score.hi{color:var(--blue)}
+.tag{font:500 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;margin:calc(-1*var(--s7)) calc(-1*var(--s5)) 0;padding:var(--s7) var(--s5) var(--s5)}
+.hero>*{position:relative}
+.globe{position:absolute!important;right:-160px;top:-60px;width:min(600px,58vw);pointer-events:none;color:var(--blue)}
+.globe path,.globe circle,.globe ellipse{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.globe .arc{stroke-width:1.8}.globe .pt{fill:currentColor;stroke:none}
+.draw path,.draw ellipse,.draw circle{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s cubic-bezier(.6,0,.2,1) forwards}
+.draw .arc{animation-delay:1.1s;animation-duration:1.6s}.draw .pt{opacity:0;animation:pin .4s 2.4s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes pin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.draw path,.draw ellipse,.draw circle{animation:none;stroke-dashoffset:0}.draw .pt{animation:none;opacity:1}}
+@media(max-width:720px){.globe{opacity:.15}}
+.clocks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:var(--s5)}
+.clocks span{font:500 12px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a8a8a8}
+.clocks b{color:var(--ink2);font-weight:500;margin-left:6px}
+.item{grid-template-columns:28px minmax(0,1.2fr) minmax(0,2fr) 56px}
+.score{font-size:20px;letter-spacing:-.04em}
+.col h3{font:500 11px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.next{font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:var(--s2);display:grid;gap:6px}
+.next button{justify-self:start;border:0;background:none;padding:0;color:var(--blue);font:500 12px Geist,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mgrid{display:grid;gap:var(--s4);margin-top:var(--s4)}
+.mgrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.mgrid.g2,.mgrid.g3{grid-template-columns:minmax(0,1fr)}}
+.mcard{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:var(--s4);display:grid;gap:var(--s3);align-content:start}
+.mcard .mh{display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
+.mcard pre{white-space:pre-wrap;margin:0;font:14px/1.55 Geist,sans-serif;color:var(--ink2)}
+.msec{margin-top:var(--s7)}
+.msec h3{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.angle{margin-top:var(--s5);border-left:2px solid var(--blue);padding-left:var(--s3);color:var(--ink2);max-width:70ch}
+.step b{font-weight:600;letter-spacing:-.01em}
+.lede{margin-top:var(--s4)}
+.globe{top:-110px!important}
+@media(max-width:720px){.item{grid-template-columns:24px minmax(0,1fr) 44px}.why{grid-column:2/4;grid-row:2}}
 footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <div class="brand">Dollar access radar <span>· prototype</span></div>
-<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="how">How it works</button></nav>
+<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="msg">Messages</button><button data-v="how">How it works</button></nav>
 </div></header>
 
 <main class="wrap">
 <section id="v-week">
-<div class="top-row"><div><h1 class="title">Who to contact this week</h1>
+<div class="hero"><svg class="globe" id="g1" viewBox="0 0 600 600" aria-hidden="true"></svg><div class="clocks" id="clocks"></div>
+<div class="top-row"><div><span class="lbl">Radar · updated daily by Claude</span><h1 class="title" style="margin-top:12px">Who to contact this week</h1>
 <p class="lede">Fintechs and banks outside the US with a fresh reason to need dollar access. Ranked by fit and timing.</p></div>
-<button class="btn primary" id="find" type="button">Find new signals</button></div>
+<button class="btn primary" id="find" type="button">Find new signals<span class="arw">→</span></button></div></div>
 <div class="filters"><div class="seg" role="group" aria-label="Region" id="regs"></div><div class="seg" role="group" aria-label="Customer type" id="segs"></div></div>
 <p class="status" id="fstat" role="status"></p>
 <div class="list" id="list"></div>
@@ -142,14 +188,22 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 </section>
 
 <section id="v-pipe" hidden>
-<h1 class="title">Pipeline</h1>
-<p class="lede">Accounts you've started working. Saved in this browser.</p>
+<span class="lbl">Pipeline</span><h1 class="title" style="margin-top:12px">From signal to meeting</h1>
+<p class="lede">Each card shows the next step and the message for it. Saved in this browser.</p>
 <div id="pipe"></div>
 </section>
 
+<section id="v-msg" hidden>
+<span class="lbl">Messages</span><h1 class="title" style="margin-top:12px">One sequence per customer type</h1>
+<p class="lede">Use case before rails, no meeting request in the first touch, compliance answered early.</p>
+<div class="filters"><div class="seg" role="group" aria-label="Customer type" id="msegs"></div></div>
+<p class="angle" id="mangle"></p>
+<div id="mbody"></div>
+</section>
+
 <section id="v-how" hidden>
-<h1 class="title">How it works</h1>
-<p class="lede">Machines find and rank the accounts. People have the conversations.</p>
+<span class="lbl">How it works</span><h1 class="title" style="margin-top:12px">Machines research, people talk</h1>
+<p class="lede">Claude finds and ranks the accounts every morning. People have the conversations.</p>
 <div class="src-box" id="srcbox">
 <div><b>Sourcing runs on Claude, every morning</b>
 <p>A scheduled Claude task searches the web at 6:36 Paris time for funding rounds, new licences, market entries and lost correspondents in Latin America, Southeast Asia and the Middle East &amp; Africa. It keeps only signals from the last week with a public source, scores each one on the five weights, skips accounts already listed, and publishes them to this page.</p></div>
@@ -253,8 +307,8 @@ const KEY="radar-pipeline-v1";
 let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
 const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 // views
-const views=["week","pipe","how"];
-const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();history.replaceState(null,'','#'+v)};
+const views=["week","pipe","msg","how"];
+const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();if(v==='msg')drawMsg();history.replaceState(null,'','#'+v)};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
 // region control
 $('regs').innerHTML=REGS.map(r=>`<button aria-pressed="${r===reg}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
@@ -277,7 +331,7 @@ const open=i=>{const a=A[i],inP=!!P[a.c];
 ${R[a.c]?`<div class="kv"><span class="k">Best way in</span><p>${esc(R[a.c])}</p></div>`:''}
 <div class="kv"><span class="k">Who to reach</span><p>${esc(S[a.seg].r)}</p></div>
 <div class="kv"><span class="k">First message</span><div class="msg" id="dm">${esc(msg(a))}</div><div class="row" style="margin-top:var(--s2)"><button class="btn" id="dgen" type="button">Research and rewrite with Claude</button></div><div id="dout"></div></div>
-<div class="row"><button class="btn primary" id="dadd"${inP?' disabled':''}>${inP?'In pipeline':'Add to pipeline'}</button><button class="btn" id="dcopy">Copy message</button>${/^https:\/\//.test(a.url)?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Source</a>`:''}</div>
+<div class="row"><button class="btn primary" id="dadd"${inP?' disabled':''}>${inP?'In pipeline':'Add to pipeline'}<span class="arw">→</span></button><button class="btn" id="dcopy">Copy message</button>${/^https:\/\//.test(a.url)?`<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Source</a>`:''}</div>
 <p class="k">Score ${a.s}/100</p>`;
   $('dr').hidden=false;$('dr').querySelector('.x').focus();
   $('dadd').onclick=()=>{P[a.c]={stage:0,t:Date.now()};saveP();$('dadd').disabled=true;$('dadd').textContent='In pipeline'};
@@ -294,9 +348,9 @@ const drawPipe=()=>{
   const n=s=>names.filter(x=>P[x].stage>=s).length;
   const rate=n(1)?Math.round(n(2)/n(1)*100)+'%':'–';
   $('pipe').innerHTML=`<div class="stats"><div class="stat"><b>${names.length}</b><span>Accounts</span></div><div class="stat"><b>${n(1)}</b><span>Contacted</span></div><div class="stat"><b>${rate}</b><span>Reply rate</span></div><div class="stat"><b>${n(3)}</b><span>Meetings</span></div></div>
-<div class="board">${STG.map((s,k)=>{const C=names.filter(x=>P[x].stage===k);return `<div class="col"><h3>${s}<span>${C.length}</span></h3>${C.map(x=>`<div class="card"><b>${esc(x)}</b><div class="mv"><button data-n="${esc(x)}" data-d="-1" aria-label="Move ${esc(x)} back"${k===0?' disabled':''}>←</button><button data-n="${esc(x)}" data-d="1" aria-label="Move ${esc(x)} forward"${k===STG.length-1?' disabled':''}>→</button></div></div>`).join('')||'<p class="empty">Nothing here</p>'}</div>`}).join('')}</div>`;
+<div class="board">${STG.map((s,k)=>{const C=names.filter(x=>P[x].stage===k);return `<div class="col"><h3>${s}<span>${C.length}</span></h3>${C.map(x=>`<div class="card"><b>${esc(x)}</b><div class="next"><span>Next: ${esc(NEXT[k])}</span><button type="button" data-nx="${esc(x)}">Copy message</button></div><div class="mv"><button data-n="${esc(x)}" data-d="-1" aria-label="Move ${esc(x)} back"${k===0?' disabled':''}>←</button><button data-n="${esc(x)}" data-d="1" aria-label="Move ${esc(x)} forward"${k===STG.length-1?' disabled':''}>→</button></div></div>`).join('')||'<p class="empty">Nothing here</p>'}</div>`}).join('')}</div>`;
 };
-$('pipe').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const p=P[b.dataset.n];p.stage=Math.max(0,Math.min(STG.length-1,p.stage+ +b.dataset.d));saveP();drawPipe()});
+$('pipe').addEventListener('click',e=>{const nx=e.target.closest('button[data-nx]');if(nx){const a=A.find(y=>y.c===nx.dataset.nx);if(a)navigator.clipboard.writeText(nextText(P[a.c].stage,a)).then(()=>nx.textContent='Copied',()=>nx.textContent='Copy blocked');return}const b=e.target.closest('button[data-n]');if(!b)return;const p=P[b.dataset.n];p.stage=Math.max(0,Math.min(STG.length-1,p.stage+ +b.dataset.d));saveP();drawPipe()});
 // ---------- Claude, bring your own key ----------
 let KEY_MEM='';const KK='radar-claude-key';
 const getKey=()=>KEY_MEM||(()=>{try{return localStorage.getItem(KK)||''}catch(e){return ''}})();
@@ -365,6 +419,40 @@ fetch('leads.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!
   const last=(j.runs||[]).slice(-1)[0];
   $('srcstats').innerHTML=`<div><span>Last run</span><b>${esc(last?fmtD(last.date):'–')}</b></div><div><span>Added in last run</span><b>${esc(last?last.added:0)}</b></div><div><span>Found by Claude so far</span><b>${j.leads.length}</b></div><div><span>Runs</span><b>${(j.runs||[]).length}</b></div>`;
 }).catch(()=>{$('srcstats').innerHTML='<span class="note">Latest run not available.</span>'});
+// ---------- message library ----------
+const MSEG=[["crx","Crypto"],["b2b","Cross-border"],["lic","Neobanks"],["bank","Banks"]];let mseg="crx";
+const ANG={crx:"Their users trade on Saturday; their bank should settle on Saturday too. Lead with 24/7 dollar and euro rails, and Kraken as proof.",b2b:"Dollar settlement is their main cost. Lead with one bank between them and the Fed instead of three, and capital no longer trapped in prefunding.",lic:"Their customers want a real dollar account under their own name. Lead with named virtual accounts and FBO structure via API.",bank:"They lost, or fear losing, their correspondent. Lead with a second, stable dollar correspondent, and meet them through their banking association."};
+const D1={crx:"Congrats on [signal]. When your users move dollars on a weekend, the bank behind you is usually closed. Augustus is building a US national bank that settles dollars directly, alongside SEPA and stablecoin rails, and Kraken already uses us for instant euro payments.",b2b:"Congrats on [signal]. As [corridor] grows, dollar settlement through correspondent chains usually becomes the slow, expensive step. Augustus is building a US national bank that clears dollars directly for payment companies outside the US, with accounts and payments via API.",lic:"Congrats on [signal]. Most neobanks that want to offer dollar accounts end up behind two or three banks. Augustus is building a US national bank that gives each of your customers a named dollar account via API.",bank:"Many banks in [country] have lost or reduced their dollar correspondents in recent years. Augustus is building a US national bank designed to give institutions like [Company] direct dollar clearing, open around the clock."};
+const SEQ=k=>[
+["Email · day 1",`Subject: dollar ${k==='bank'?'clearing':'settlement'} at [Company]\n\nHi [first name],\n\n${D1[k]}\n\nWould a one-page flow of how [Company]'s payments would move with us be useful?\n\n[signature]\nReply "no" and I won't write again.`],
+["Email · day 4","Hi [first name],\n\nOne thing teams usually want before any call: who handles KYC and KYB, where client funds sit, and how settlement works.\n\nI can send a one-page summary your compliance team can read first. Want it?"],
+["Email · day 9","Hi [first name],\n\nKraken uses Augustus for instant euro payments for its European customers, and we're bringing the same setup to dollars.\n\nIf [corridor] is on your 2027 roadmap, happy to share how it works for a company your size."],
+["Email · day 16","Hi [first name],\n\nI'll stop here. If dollar settlement becomes a priority, reply to this email and I'll pick it up."]];
+const LI=[["LinkedIn · day 1","Hi [first name], saw [signal], congrats. I work on dollar access for companies like [Company] and follow [corridor] closely. Glad to connect."],["LinkedIn · day 3","Thanks for connecting. A pattern we hear in your space: dollar payouts stall over weekends and cut-off times. Is that something [Company] runs into?"],["LinkedIn · day 7","If useful, I can share a one-page flow of how your payments would settle through a US bank that runs 24/7. No call needed."]];
+const EV=[["Before a fair","Hi [first name], we'll be at [fair] on [dates]. If dollar settlement is on your list, 20 minutes there could be useful. Any slot that works?"],["Dinner invite","Hi [first name], during [fair] we're hosting a dinner for 12 people working on dollar access in [region]. Would you like a seat?"]];
+const mcard=(t,b)=>`<div class="mcard"><div class="mh"><span class="k">${esc(t)}</span><button class="btn mcp" type="button">Copy</button></div><pre>${esc(b)}</pre></div>`;
+const drawMsg=()=>{
+  $('msegs').innerHTML=MSEG.map(x=>`<button aria-pressed="${x[0]===mseg}" data-g="${x[0]}">${x[1]}</button>`).join('');
+  $('mangle').textContent=ANG[mseg];
+  $('mbody').innerHTML=`<div class="msec"><h3>Email sequence</h3><div class="mgrid g2">${SEQ(mseg).map(m=>mcard(m[0],m[1])).join('')}</div></div>
+<div class="msec"><h3>LinkedIn</h3><div class="mgrid g3">${LI.map(m=>mcard(m[0],m[1])).join('')}</div></div>
+<div class="msec"><h3>Fairs and dinners</h3><div class="mgrid g2">${EV.map(m=>mcard(m[0],m[1])).join('')}</div></div>`;
+};
+$('msegs').onclick=e=>{const b=e.target.closest('button');if(!b)return;mseg=b.dataset.g;drawMsg()};
+document.addEventListener('click',e=>{const b=e.target.closest('.mcp');if(!b)return;navigator.clipboard.writeText(b.closest('.mcard').querySelector('pre').textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select')});
+// next step per pipeline stage, filled with the account
+const NEXT=["Send the day 1 email","Day 4: offer the compliance one-pager","Book 20 minutes, share the one-page flow","Qualify: corridors, monthly volume, current bank","Hand off to Sales with the brief"];
+const fill=(t,a)=>t.replace(/\[Company\]/g,a.c).replace(/\[signal\]/g,a.sig);
+const nextText=(k,a)=>{const q=SEQ(a.seg);return fill(k===0?q[0][1]:k===1?q[1][1]:k===2?"Hi [first name],\n\nThanks for the reply. Here's a one-page flow of how [Company]'s payments would move with Augustus. Would 20 minutes next week work to walk through it?":k===3?`Qualification notes for ${a.c}\n- Corridors:\n- Monthly dollar volume:\n- Current bank and pain:\n- Decision maker and timeline:\n- Compliance status (licence, KYB):`:`Hand-off: ${a.c}\nSignal: ${a.sig} (${a.when})\nWhy now: ${a.what}\nSource: ${a.url}\nQualified on: [date]\nNext step agreed: [ ]`,a)};
+// globe + clocks
+{const NS='http://www.w3.org/2000/svg',el=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);e.setAttribute('pathLength',1);return e};
+const C=300,R=270,tilt=.32,proj=(lat,lon)=>{const la=lat*Math.PI/180,lo=lon*Math.PI/180,x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);return [C+R*x,C-R*(y*Math.cos(tilt)-z*Math.sin(tilt)),y*Math.sin(tilt)+z*Math.cos(tilt)]};
+const g=$('g1');if(g){g.appendChild(el('circle',{cx:C,cy:C,r:R}));for(let m=-75;m<=75;m+=15)g.appendChild(el('ellipse',{cx:C,cy:C,rx:Math.abs(R*Math.sin(m*Math.PI/180))||.5,ry:R}));
+for(let q=-60;q<=75;q+=15){let d='';for(let lo=-90;lo<=90;lo+=6){const v=proj(q,lo);d+=(lo===-90?'M':'L')+v[0].toFixed(1)+' '+v[1].toFixed(1)}g.appendChild(el('path',{d}))}
+const v=a=>proj(a[0],a[1]+10),h=v([40.7,-74]);[[19.4,-99.1],[-23.5,-46.6],[6.5,3.4],[25.2,55.3],[1.35,103.8]].forEach(t=>{const q=v(t);if(q[2]<-.15)return;const mx=(h[0]+q[0])/2,my=(h[1]+q[1])/2-Math.hypot(q[0]-h[0],q[1]-h[1])*.35;g.appendChild(el('path',{class:'arc',d:`M${h[0].toFixed(1)} ${h[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`}));g.appendChild(el('circle',{class:'pt',cx:q[0],cy:q[1],r:4}))});
+g.appendChild(el('circle',{class:'pt',cx:h[0],cy:h[1],r:6}));g.classList.add('draw')}
+const Z=[["Mexico City","America/Mexico_City"],["São Paulo","America/Sao_Paulo"],["Lagos","Africa/Lagos"],["Dubai","Asia/Dubai"],["Singapore","Asia/Singapore"]];
+const tick=()=>{$('clocks').innerHTML=Z.map(z=>{let t='';try{t=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:z[1]}).format(new Date()).replace(' ','')}catch(e){}return `<span>${z[0]}<b>${t}</b></span>`}).join('')};tick();setInterval(tick,30000);}
 drawList();
 const h=location.hash.slice(1);if(views.includes(h))show(h);
 </script>
