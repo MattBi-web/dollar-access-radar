@@ -188,16 +188,33 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 .play{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
 .play div{border-top:1px solid var(--line);padding-top:var(--s3)}.play small{font:500 11px "Geist Mono",monospace;text-transform:uppercase;color:var(--blue)}.play p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
 @media(max-width:720px){.ev,.crit,.play{grid-template-columns:1fr 1fr}.ev>div:first-child{grid-column:1/3}}
+/* production */
+.cmp{margin-top:var(--s5);border-top:1px solid var(--ink)}
+.cmp .r{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:start}
+.cmp .r.h{font:500 11px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:var(--s3) 0}
+.cmp .r>b{font-size:15px;letter-spacing:-.01em}
+.cmp .r p{margin:0;font-size:14px;color:var(--ink2)}
+.cmp .r .t{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.cmp .r .t span{font:500 12px "Geist Mono",monospace;border:1px solid var(--line);border-radius:3px;padding:2px 6px;color:var(--ink)}
+.cmp .r .now{color:var(--mute)}
+.cmp .r .goal{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.rules div{border-top:1px solid var(--blue);padding-top:var(--s3)}.rules b{display:block;margin-bottom:4px}.rules p{margin:0;font-size:14px;color:var(--ink2)}
+@media(max-width:720px){.cmp .r{grid-template-columns:1fr}.cmp .r.h{display:none}.cmp .r .now::before{content:"Today: ";font-weight:600;color:var(--ink2)}.cmp .r .goal::before{content:"Goal: ";font-weight:600}.rules{grid-template-columns:1fr}}
+.cmp .r:not(.h)>div,.cmp .r:not(.h) .goal{opacity:.5;transition:opacity .2s}
+.cmp .r .t span{border-style:dashed;color:var(--ink2);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,49,245,.05) 6px 12px)}
+.cmp .r:hover>div,.cmp .r:hover .goal{opacity:1}
+@media(hover:none){.cmp .r:not(.h)>div,.cmp .r:not(.h) .goal{opacity:.65}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <div class="brand">Dollar access radar <span>· prototype</span></div>
-<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="week" aria-current="page">This week</button><button data-v="pipe">Pipeline</button><button data-v="msg">Messages</button><button data-v="ev">Events</button><button data-v="how">How it works</button></nav>
+<button class="key" id="keybtn" type="button"><i></i><span>Connect Claude</span></button><nav aria-label="Views"><button data-v="how" aria-current="page">How it works</button><button data-v="prod">At Augustus</button><button data-v="week">This week</button><button data-v="pipe">Pipeline</button><button data-v="msg">Messages</button><button data-v="ev">Events</button></nav>
 </div></header>
 
 <main class="wrap">
-<section id="v-week">
+<section id="v-week" hidden>
 <div class="hero"><svg class="globe" id="g1" viewBox="0 0 600 600" aria-hidden="true"></svg><div class="clocks" id="clocks"></div>
 <div class="top-row"><div><span class="lbl">Radar · updated daily by Claude</span><h1 class="title" style="margin-top:12px">Who to contact this week</h1>
 <p class="lede">Fintechs and banks outside the US with a fresh reason to need dollar access. Ranked by fit and timing.</p></div>
@@ -231,7 +248,13 @@ footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--mute);fo
 <h3 style="margin-top:var(--s7,56px)">The play for each fair</h3>
 <div class="play"><div><small>T−4 weeks</small><p>Screen exhibitors and speakers against the radar</p></div><div><small>T−3 weeks</small><p>Book 20 minutes with the top 30–40</p></div><div><small>On site</small><p>Corridors, monthly volume, current bank</p></div><div><small>Evening</small><p>A 12-person dinner on one corridor</p></div><div><small>T+48 hours</small><p>Follow-up; qualified accounts to Sales</p></div></div>
 </section>
-<section id="v-how" hidden>
+<section id="v-prod" hidden>
+<span class="lbl">At Augustus</span><h1 class="title" style="margin-top:12px">From prototype to the team's stack</h1>
+<p class="lede">Same loop, better inputs: signal, rank, right person, short message, learn by segment. Tools below are typical options, to be swapped for what the team already uses.</p>
+<div class="cmp"><div class="r h"><span>Step</span><span>Prototype today</span><span>Tools at Augustus?</span><span>Goal, once unlocked</span></div><div class="r"><b>Signals</b><p class="now">Claude searches news and press releases every morning; keeps only signals with a public source.</p><div><div class="t"><span>Crunchbase / Dealroom</span><span>Licence registers</span><span>News API</span><span>Sales Navigator</span></div></div><p class="goal">Reliable, structured inputs. Licence registers (VARA, MAS, CBN, Banxico) catch the strongest signal; hiring a Head of Treasury shows they are building banking.</p></div><div class="r"><b>Enrich and score</b><p class="now">Claude estimates the five weights by hand from public facts.</p><div><div class="t"><span>Clay</span><span>Claude in Clay</span></div></div><p class="goal">Every account enriched from several sources and scored automatically on the same five weights.</p></div><div class="r"><b>Pre-screen</b><p class="now">Not done.</p><div><div class="t"><span>Sanctions and adverse-media check</span></div></div><p class="goal">Don't spend pipeline on companies compliance could never onboard. Specific to selling as a bank.</p></div><div class="r"><b>Contacts</b><p class="now">Roles from public pages: name and title only, no emails.</p><div><div class="t"><span>Sales Navigator</span><span>Apollo / Cognism</span><span>Email verification</span></div></div><p class="goal">One business owner and one compliance contact per account, with verified emails.</p></div><div class="r"><b>Outreach</b><p class="now">Three short emails and LinkedIn notes per customer type, copied by hand.</p><div><div class="t"><span>lemlist / Outreach</span></div></div><p class="goal">Sequences sent from the CRM; first line and CTA A/B tested every week.</p></div><div class="r"><b>CRM and hand-off</b><p class="now">Pipeline saved in the browser.</p><div><div class="t"><span>HubSpot / Salesforce</span></div></div><p class="goal">Signal, source, score and qualification notes on every account; hand-off to Sales is a field, not a message.</p></div><div class="r"><b>Events</b><p class="now">Fairs screened by hand against the radar.</p><div><div class="t"><span>Exhibitor lists</span><span>Brella / Swapcard</span><span>Clay</span></div></div><p class="goal">Exhibitors matched to the radar four weeks out; meetings booked before the flight.</p></div><div class="r"><b>Learn</b><p class="now">Not measured yet.</p><div><div class="t"><span>CRM dashboard</span><span>Gong or call notes</span></div></div><p class="goal">Reply rate, meetings and qualified accounts by segment and region every week; weights reset monthly on what converted.</p></div></div>
+<div class="rules"><div><b>Start with your stack</b><p>Use the CRM and sequencer the team has. Add a tool only when volume justifies it.</p></div><div><b>One source first</b><p>Licence registers: a new licence is the clearest sign a company needs a bank now.</p></div><div><b>Claude stays in the loop</b><p>Account briefs, first drafts and fair prep, inside Clay or the CRM instead of a separate page.</p></div></div>
+</section>
+<section id="v-how">
 <span class="lbl">How it works</span><h1 class="title" style="margin-top:12px">Machines research, people talk</h1>
 <p class="lede">Claude finds and ranks the accounts every morning. People have the conversations.</p>
 <div class="src-box" id="srcbox">
@@ -337,7 +360,7 @@ const KEY="radar-pipeline-v1";
 let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
 const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 // views
-const views=["week","pipe","msg","ev","how"];
+const views=["how","prod","week","pipe","msg","ev"];
 const show=v=>{views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='pipe')drawPipe();if(v==='msg')drawMsg();if(v==='ev')drawEv();history.replaceState(null,'','#'+v)};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
 // region control
